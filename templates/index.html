@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>EMI Calculator</h1>
+            <p>Calculate your estimated monthly loan repayment.</p>
+        </header>
+
+        <form method="POST">
+            <label for="amount">Loan Amount (₦)</label>
+            <input type="number" id="amount" name="amount"
+                   min="1" step="0.01" required>
+
+            <label for="rate">Annual Interest Rate (%)</label>
+            <input type="number" id="rate" name="rate"
+                   min="0" step="0.01" required>
+
+            <label for="years">Loan Duration (Years)</label>
+            <input type="number" id="years" name="years"
+                   min="1" max="50" required>
+
+            <button type="submit">Calculate EMI</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result is not none %}
+            <section class="result">
+                <h2>Calculation Results</h2>
+
+                <p>Monthly EMI:
+                    <strong>₦{{ "{:,.2f}".format(result) }}</strong>
+                </p>
+
+                <p>Total Repayment:
+                    <strong>₦{{ "{:,.2f}".format(total_payment) }}</strong>
+                </p>
+
+                <p>Total Interest:
+                    <strong>₦{{ "{:,.2f}".format(total_interest) }}</strong>
+                </p>
+            </section>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
+
